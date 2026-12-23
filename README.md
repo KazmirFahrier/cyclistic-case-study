@@ -12,15 +12,16 @@ This project analyzes 12 months of Divvy bike-share trip data (Nov 2024 – Oct 
 
 | # | Finding | Recommendation |
 |---|---------|----------------|
-| 1 | Casual rides are ~2× longer than member rides on average | Promote a **"Weekend Membership"** tier priced against the cost of 2–3 casual day passes |
-| 2 | Casual riders peak Sat/Sun afternoons; members peak weekday 8 AM and 5 PM | Target **weekend lakefront riders** with in-app and email conversion offers |
-| 3 | Casual rides cluster at a small set of tourist/lakefront stations | Run **station-level geo-targeted campaigns** at the top 15 casual stations |
+| 1 | Casual rides average about 65% longer than member rides (19.9 vs 12.1 min) | Promote a **"Weekend Membership"** tier priced below the annual plan (under ~$18 a month) |
+| 2 | Casual riding is strongest on weekends and builds to one 5 PM peak; members peak at 8 AM and 5 PM | Target **weekend lakefront riders** with in-app and email conversion offers |
+| 3 | The busiest casual stations are tourist/lakefront stops, led by Navy Pier | Run **station-level geo-targeted campaigns** at the top 15 casual stations |
 
 See [`docs/REPORT.md`](docs/REPORT.md) for the full write-up.
 
-This source export includes the report and reproducible R pipeline. Generated
-summary tables in `data/processed/` and chart PNGs in `output/figures/` are
-created locally when you run the pipeline.
+This repo includes the report, reproducible R pipeline, generated summary CSVs,
+and final chart PNGs. The full cleaned dataset artifact
+`data/processed/trips_clean.rds` is regenerated locally because it is too large
+to keep in the repository.
 
 ---
 
@@ -33,6 +34,7 @@ cyclistic-case-study/
 │   ├── 02_clean_and_combine.R  # Combines, cleans, engineers features
 │   ├── 03_analyze.R            # Descriptive analysis -> summary CSVs
 │   ├── 04_visualize.R          # ggplot2 charts -> PNGs
+│   ├── 05_web_charts.R         # Charts on the web page -> index.html
 │   └── run_all.R               # Orchestrates the full pipeline
 ├── data/
 │   ├── raw/                    # Downloaded CSVs (gitignored)
@@ -41,6 +43,7 @@ cyclistic-case-study/
 │   └── figures/                # Final PNG charts
 ├── docs/
 │   └── REPORT.md               # Full case-study report
+├── index.html                  # One-page web version
 ├── README.md
 └── .gitignore
 ```
@@ -62,6 +65,7 @@ That single command will:
 2. Clean and combine them (~5M+ rows)
 3. Generate summary tables in `data/processed/`
 4. Render six publication-ready charts in `output/figures/`
+5. Redraw the five charts in `index.html` from the summary tables
 
 ---
 

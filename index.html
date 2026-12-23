@@ -674,7 +674,7 @@
     <div class="hero-meta">
       <p class="deck">
         Twelve months of Divvy bike-share data — five million rides — broken
-        open to answer one question: how do we turn weekend tourists into
+        open to answer one question: how do we turn casual riders into
         annual members?
       </p>
       <p class="byline">
@@ -753,7 +753,7 @@
           “How do annual members and casual riders use Cyclistic bikes differently?”
         </div>
         <p>
-          Three findings. Three recommendations. Reproducible R pipeline. The
+          Five findings. Three recommendations. Reproducible R pipeline. The
           rest of this page walks through what the data said.
         </p>
       </div>
@@ -767,12 +767,17 @@
     <div class="finding-grid">
       <div class="reveal">
         <div class="eyebrow"><span class="num">01</span> Ride length</div>
-        <h2>Casual rides are <em>roughly twice as long.</em></h2>
+        <h2>Casual rides are <em>65% longer</em> on average.</h2>
         <div class="body">
           <p class="lede">
             Members average around <strong>12 minutes</strong> per ride.
-            Casuals average <strong>22+ minutes</strong>. The gap holds every
-            day of the week — and widens on weekends.
+            Casuals average about <strong>20 minutes</strong>. The gap holds
+            every day of the week — and is widest on weekends.
+          </p>
+          <p>
+            A few very long rides pull the averages up. The typical (median)
+            casual ride is <strong>11.9 minutes</strong> against
+            <strong>8.7</strong> for members, or 37% longer.
           </p>
           <p>
             This is the single most important behavioral signal in the
@@ -789,81 +794,41 @@
           <span><span class="swatch casual"></span>Casual</span>
         </div>
 
-        <!-- Average ride length by day of week (grouped bars) -->
-        <svg class="chart" viewBox="0 0 640 360" role="img" aria-label="Average ride length in minutes by day of week, by rider type">
-          <!-- y-axis grid + labels -->
-          <g>
-            <line class="grid-line" x1="60" x2="620" y1="60"  y2="60"/>
-            <line class="grid-line" x1="60" x2="620" y1="120" y2="120"/>
-            <line class="grid-line" x1="60" x2="620" y1="180" y2="180"/>
-            <line class="grid-line" x1="60" x2="620" y1="240" y2="240"/>
-            <line class="axis"      x1="60" x2="620" y1="300" y2="300"/>
-            <text class="axis-text" x="50" y="64"  text-anchor="end">30</text>
-            <text class="axis-text" x="50" y="124" text-anchor="end">22</text>
-            <text class="axis-text" x="50" y="184" text-anchor="end">15</text>
-            <text class="axis-text" x="50" y="244" text-anchor="end">8</text>
-            <text class="axis-text" x="50" y="304" text-anchor="end">0</text>
-            <text class="axis-text" x="20" y="180" transform="rotate(-90 20 180)" text-anchor="middle">avg minutes</text>
-          </g>
-
-          <!-- bars: 7 days, member then casual -->
-          <!-- Approximate values — members ~11-13 min, casuals ~18-28 min, casual weekend spike -->
-          <g>
-            <!-- helper: bar height = (val/30)*240; baseline y=300 -->
-            <!-- Mon -->
-            <g transform="translate(80,0)">
-              <rect class="bar-member grow-bar" x="0"  y="212" width="22" height="88"/>
-              <rect class="bar-casual grow-bar" x="24" y="156" width="22" height="144"/>
-            </g>
-            <!-- Tue -->
-            <g transform="translate(155,0)">
-              <rect class="bar-member grow-bar" x="0"  y="218" width="22" height="82"/>
-              <rect class="bar-casual grow-bar" x="24" y="164" width="22" height="136"/>
-            </g>
-            <!-- Wed -->
-            <g transform="translate(230,0)">
-              <rect class="bar-member grow-bar" x="0"  y="220" width="22" height="80"/>
-              <rect class="bar-casual grow-bar" x="24" y="160" width="22" height="140"/>
-            </g>
-            <!-- Thu -->
-            <g transform="translate(305,0)">
-              <rect class="bar-member grow-bar" x="0"  y="216" width="22" height="84"/>
-              <rect class="bar-casual grow-bar" x="24" y="152" width="22" height="148"/>
-            </g>
-            <!-- Fri -->
-            <g transform="translate(380,0)">
-              <rect class="bar-member grow-bar" x="0"  y="208" width="22" height="92"/>
-              <rect class="bar-casual grow-bar" x="24" y="140" width="22" height="160"/>
-            </g>
-            <!-- Sat -->
-            <g transform="translate(455,0)">
-              <rect class="bar-member grow-bar" x="0"  y="196" width="22" height="104"/>
-              <rect class="bar-casual grow-bar" x="24" y="92"  width="22" height="208"/>
-            </g>
-            <!-- Sun -->
-            <g transform="translate(530,0)">
-              <rect class="bar-member grow-bar" x="0"  y="200" width="22" height="100"/>
-              <rect class="bar-casual grow-bar" x="24" y="100" width="22" height="200"/>
-            </g>
-          </g>
-
-          <!-- x-axis labels -->
-          <g>
-            <text class="axis-text" x="103" y="320" text-anchor="middle">Mon</text>
-            <text class="axis-text" x="178" y="320" text-anchor="middle">Tue</text>
-            <text class="axis-text" x="253" y="320" text-anchor="middle">Wed</text>
-            <text class="axis-text" x="328" y="320" text-anchor="middle">Thu</text>
-            <text class="axis-text" x="403" y="320" text-anchor="middle">Fri</text>
-            <text class="axis-text bold" x="478" y="320" text-anchor="middle">Sat</text>
-            <text class="axis-text bold" x="553" y="320" text-anchor="middle">Sun</text>
-          </g>
-
-          <!-- annotation -->
-          <g>
-            <path class="annotation-line" d="M555,80 C525,70 510,75 500,90"/>
-            <text class="annotation" x="555" y="74">Sun. casual avg: ~26 min</text>
-          </g>
+        <!-- chart:ride-length -->
+        <svg class="chart" viewBox="0 0 640 360" role="img" aria-label="Average ride length in minutes by day of week. Casual rides are longer than member rides on all seven days.">
+          <line class="axis" x1="60" x2="620" y1="300" y2="300"/>
+          <line class="grid-line" x1="60" x2="620" y1="252" y2="252"/>
+          <line class="grid-line" x1="60" x2="620" y1="204" y2="204"/>
+          <line class="grid-line" x1="60" x2="620" y1="156" y2="156"/>
+          <line class="grid-line" x1="60" x2="620" y1="108" y2="108"/>
+          <line class="grid-line" x1="60" x2="620" y1="60" y2="60"/>
+          <text class="axis-text" x="50" y="304" text-anchor="end">0</text>
+          <text class="axis-text" x="50" y="256" text-anchor="end">5</text>
+          <text class="axis-text" x="50" y="208" text-anchor="end">10</text>
+          <text class="axis-text" x="50" y="160" text-anchor="end">15</text>
+          <text class="axis-text" x="50" y="112" text-anchor="end">20</text>
+          <text class="axis-text" x="50" y="64" text-anchor="end">25</text>
+          <text class="axis-text" x="14" y="180" transform="rotate(-90 14 180)" text-anchor="middle">avg minutes</text>
+          <g transform="translate(80,0)"><rect class="bar-member grow-bar" x="0" y="188" width="22" height="112"/><rect class="bar-casual grow-bar" x="24" y="111.3" width="22" height="188.7"/></g>
+          <text class="axis-text" x="103" y="320" text-anchor="middle">Mon</text>
+          <g transform="translate(155,0)"><rect class="bar-member grow-bar" x="0" y="187.8" width="22" height="112.2"/><rect class="bar-casual grow-bar" x="24" y="130.9" width="22" height="169.1"/></g>
+          <text class="axis-text" x="178" y="320" text-anchor="middle">Tue</text>
+          <g transform="translate(230,0)"><rect class="bar-member grow-bar" x="0" y="189.4" width="22" height="110.6"/><rect class="bar-casual grow-bar" x="24" y="142.6" width="22" height="157.4"/></g>
+          <text class="axis-text" x="253" y="320" text-anchor="middle">Wed</text>
+          <g transform="translate(305,0)"><rect class="bar-member grow-bar" x="0" y="187.7" width="22" height="112.3"/><rect class="bar-casual grow-bar" x="24" y="131.6" width="22" height="168.4"/></g>
+          <text class="axis-text" x="328" y="320" text-anchor="middle">Thu</text>
+          <g transform="translate(380,0)"><rect class="bar-member grow-bar" x="0" y="184.7" width="22" height="115.3"/><rect class="bar-casual grow-bar" x="24" y="111.8" width="22" height="188.2"/></g>
+          <text class="axis-text" x="403" y="320" text-anchor="middle">Fri</text>
+          <g transform="translate(455,0)"><rect class="bar-member grow-bar" x="0" y="173.4" width="22" height="126.6"/><rect class="bar-casual grow-bar" x="24" y="84.6" width="22" height="215.4"/></g>
+          <text class="axis-text bold" x="478" y="320" text-anchor="middle">Sat</text>
+          <g transform="translate(530,0)"><rect class="bar-member grow-bar" x="0" y="171.7" width="22" height="128.3"/><rect class="bar-casual grow-bar" x="24" y="78.1" width="22" height="221.9"/></g>
+          <text class="axis-text bold" x="553" y="320" text-anchor="middle">Sun</text>
+          <text class="data-label" x="490" y="78.6" text-anchor="middle">22.4</text>
+          <text class="data-label" x="565" y="72.1" text-anchor="middle">23.1</text>
+          <text class="data-label" x="476" y="167.4" text-anchor="end">13.2</text>
+          <text class="data-label" x="551" y="165.7" text-anchor="end">13.4</text>
         </svg>
+        <!-- /chart:ride-length -->
 
         <div class="figure-cap">
           <span>Fig. 01 · Avg ride duration by day</span>
@@ -880,7 +845,7 @@
     <div class="finding-grid">
       <div class="reveal">
         <div class="eyebrow"><span class="num">02</span> Hour of day</div>
-        <h2>Members <span class="navy">spike at rush hour.</span> Casuals don’t.</h2>
+        <h2>Members <span class="navy">peak twice a day.</span> Casuals peak once.</h2>
         <div class="body">
           <p class="lede">
             Plot rides by hour and the use-case difference becomes
@@ -888,9 +853,9 @@
             <strong>8 AM</strong> and <strong>5 PM</strong>.
           </p>
           <p>
-            Casuals show a single broad afternoon hump centered on
-            <strong>2–4 PM</strong> — a leisure shape, not a transportation
-            shape. Two segments. Two products. One dataset.
+            Casuals show only a small bump in the morning. Their rides build
+            through the day to a single peak at <strong>5 PM</strong>. Two
+            segments. Two products. One dataset.
           </p>
         </div>
       </div>
@@ -901,60 +866,40 @@
           <span><span class="swatch casual"></span>Casual</span>
         </div>
 
-        <!-- Hourly distribution line chart -->
-        <svg class="chart" viewBox="0 0 640 360" role="img" aria-label="Rides by hour of day, by rider type">
-          <!-- grid -->
-          <g>
-            <line class="grid-line" x1="60" x2="620" y1="60"  y2="60"/>
-            <line class="grid-line" x1="60" x2="620" y1="120" y2="120"/>
-            <line class="grid-line" x1="60" x2="620" y1="180" y2="180"/>
-            <line class="grid-line" x1="60" x2="620" y1="240" y2="240"/>
-            <line class="axis"      x1="60" x2="620" y1="300" y2="300"/>
-            <text class="axis-text" x="50" y="64"  text-anchor="end">high</text>
-            <text class="axis-text" x="50" y="304" text-anchor="end">0</text>
-            <text class="axis-text" x="20" y="180" transform="rotate(-90 20 180)" text-anchor="middle">ride volume</text>
-          </g>
-
-          <!-- Member: two-peak commute (8am, 5pm). 24 points 0..23 mapped to x=60..620 (560 width, step ~24.35) -->
-          <!-- Generated by hand to look like a real two-peak distribution. -->
-          <path class="area-member"
-                d="M60,295 L84,294 L109,290 L133,288 L158,278 L182,260 L206,210 L231,150 L255,80 L280,110 L304,180 L328,205 L353,200 L377,195 L402,180 L426,165 L450,150 L475,90 L499,160 L524,220 L548,250 L572,265 L597,278 L620,288 L620,300 L60,300 Z"/>
-          <path class="line-member draw-on-view"
-                d="M60,295 L84,294 L109,290 L133,288 L158,278 L182,260 L206,210 L231,150 L255,80 L280,110 L304,180 L328,205 L353,200 L377,195 L402,180 L426,165 L450,150 L475,90 L499,160 L524,220 L548,250 L572,265 L597,278 L620,288"/>
-
-          <!-- Casual: single broad afternoon hump centered ~14-16h -->
-          <path class="area-casual"
-                d="M60,296 L84,295 L109,294 L133,293 L158,290 L182,280 L206,265 L231,245 L255,220 L280,195 L304,170 L328,145 L353,128 L377,118 L402,115 L426,125 L450,140 L475,160 L499,185 L524,210 L548,235 L572,260 L597,278 L620,290 L620,300 L60,300 Z"/>
-          <path class="line-casual draw-on-view"
-                d="M60,296 L84,295 L109,294 L133,293 L158,290 L182,280 L206,265 L231,245 L255,220 L280,195 L304,170 L328,145 L353,128 L377,118 L402,115 L426,125 L450,140 L475,160 L499,185 L524,210 L548,235 L572,260 L597,278 L620,290"/>
-
-          <!-- annotations -->
-          <g>
-            <line class="annotation-line" x1="255" y1="80" x2="255" y2="50"/>
-            <text class="annotation" x="255" y="44" text-anchor="middle">8 AM peak</text>
-
-            <line class="annotation-line" x1="475" y1="90" x2="475" y2="50"/>
-            <text class="annotation" x="475" y="44" text-anchor="middle">5 PM peak</text>
-
-            <text class="annotation" x="377" y="100" text-anchor="middle" fill="#D9531E">2–4 PM leisure peak</text>
-          </g>
-
-          <!-- x-axis labels (every 4h) -->
-          <g>
-            <text class="axis-text" x="60"  y="320" text-anchor="middle">0</text>
-            <text class="axis-text" x="155" y="320" text-anchor="middle">4</text>
-            <text class="axis-text" x="250" y="320" text-anchor="middle">8</text>
-            <text class="axis-text" x="345" y="320" text-anchor="middle">12</text>
-            <text class="axis-text" x="440" y="320" text-anchor="middle">16</text>
-            <text class="axis-text" x="535" y="320" text-anchor="middle">20</text>
-            <text class="axis-text" x="620" y="320" text-anchor="middle">23</text>
-            <text class="axis-text" x="340" y="345" text-anchor="middle">hour of day</text>
-          </g>
+        <!-- chart:rides-by-hour -->
+        <svg class="chart" viewBox="0 0 640 360" role="img" aria-label="Rides by hour of day. Members peak in the morning and in the early evening. Casual riders build to one early evening peak.">
+          <line class="axis" x1="60" x2="620" y1="300" y2="300"/>
+          <line class="grid-line" x1="60" x2="620" y1="240" y2="240"/>
+          <line class="grid-line" x1="60" x2="620" y1="180" y2="180"/>
+          <line class="grid-line" x1="60" x2="620" y1="120" y2="120"/>
+          <line class="grid-line" x1="60" x2="620" y1="60" y2="60"/>
+          <text class="axis-text" x="50" y="304" text-anchor="end">0</text>
+          <text class="axis-text" x="50" y="244" text-anchor="end">100K</text>
+          <text class="axis-text" x="50" y="184" text-anchor="end">200K</text>
+          <text class="axis-text" x="50" y="124" text-anchor="end">300K</text>
+          <text class="axis-text" x="50" y="64" text-anchor="end">400K</text>
+          <text class="axis-text" x="14" y="180" transform="rotate(-90 14 180)" text-anchor="middle">rides in the year</text>
+          <path class="area-member" d="M60.0,281.3 L84.3,288.6 L108.7,293.2 L133.0,295.4 L157.4,294.8 L181.7,279.9 L206.1,239.9 L230.4,181.2 L254.8,147.5 L279.1,200.5 L303.5,214.1 L327.8,199.8 L352.2,187.0 L376.5,189.7 L400.9,187.9 L425.2,159.6 L449.6,102.4 L473.9,75.5 L498.3,126.3 L522.6,180.1 L547.0,217.0 L571.3,235.3 L595.7,252.8 L620.0,270.7 L620,300 L60,300 Z"/>
+          <path class="line-member draw-on-view" d="M60.0,281.3 L84.3,288.6 L108.7,293.2 L133.0,295.4 L157.4,294.8 L181.7,279.9 L206.1,239.9 L230.4,181.2 L254.8,147.5 L279.1,200.5 L303.5,214.1 L327.8,199.8 L352.2,187.0 L376.5,189.7 L400.9,187.9 L425.2,159.6 L449.6,102.4 L473.9,75.5 L498.3,126.3 L522.6,180.1 L547.0,217.0 L571.3,235.3 L595.7,252.8 L620.0,270.7"/>
+          <path class="area-casual" d="M60.0,278.2 L84.3,286.0 L108.7,290.8 L133.0,294.8 L157.4,295.8 L181.7,293.4 L206.1,284.3 L230.4,270.9 L254.8,258.5 L279.1,258.7 L303.5,250.0 L327.8,236.3 L352.2,225.3 L376.5,223.5 L400.9,219.6 L425.2,210.8 L449.6,198.6 L473.9,190.2 L498.3,205.9 L522.6,230.3 L547.0,249.7 L571.3,257.3 L595.7,263.8 L620.0,274.2 L620,300 L60,300 Z"/>
+          <path class="line-casual draw-on-view" d="M60.0,278.2 L84.3,286.0 L108.7,290.8 L133.0,294.8 L157.4,295.8 L181.7,293.4 L206.1,284.3 L230.4,270.9 L254.8,258.5 L279.1,258.7 L303.5,250.0 L327.8,236.3 L352.2,225.3 L376.5,223.5 L400.9,219.6 L425.2,210.8 L449.6,198.6 L473.9,190.2 L498.3,205.9 L522.6,230.3 L547.0,249.7 L571.3,257.3 L595.7,263.8 L620.0,274.2"/>
+          <text class="annotation" x="254.8" y="137.5" text-anchor="middle">8 AM peak</text>
+          <text class="annotation" x="473.9" y="65.5" text-anchor="middle">5 PM peak</text>
+          <text class="annotation" x="473.9" y="180.2" text-anchor="middle">5 PM peak</text>
+          <text class="axis-text" x="60.0" y="320" text-anchor="middle">0</text>
+          <text class="axis-text" x="157.4" y="320" text-anchor="middle">4</text>
+          <text class="axis-text" x="254.8" y="320" text-anchor="middle">8</text>
+          <text class="axis-text" x="352.2" y="320" text-anchor="middle">12</text>
+          <text class="axis-text" x="449.6" y="320" text-anchor="middle">16</text>
+          <text class="axis-text" x="547.0" y="320" text-anchor="middle">20</text>
+          <text class="axis-text" x="620.0" y="320" text-anchor="middle">23</text>
+          <text class="axis-text" x="340" y="345" text-anchor="middle">hour of day</text>
         </svg>
+        <!-- /chart:rides-by-hour -->
 
         <div class="figure-cap">
           <span>Fig. 02 · Rides by hour</span>
-          <span class="right">Member curve = commute. Casual curve = leisure.</span>
+          <span class="right">Source: Divvy trip data, Nov ’24 – Oct ’25</span>
         </div>
       </div>
     </div>
@@ -967,12 +912,12 @@
     <div class="finding-grid">
       <div class="reveal">
         <div class="eyebrow"><span class="num">03</span> Day of week</div>
-        <h2>Weekdays belong to members. <em>Weekends flip.</em></h2>
+        <h2>Weekdays belong to members. <em>Weekends come close.</em></h2>
         <div class="body">
           <p class="lede">
-            Member volume dominates Monday through Friday. Casual ride
-            volume <strong>jumps Saturday and Sunday</strong> — and
-            frequently exceeds member volume on those days.
+            Members lead on all seven days. But casual ride volume
+            <strong>jumps Saturday and Sunday</strong>, to 89% and 84% of
+            member volume, against 39–44% from Monday to Thursday.
           </p>
           <p>
             Translation: the fastest path to a casual rider runs through
@@ -987,71 +932,40 @@
           <span><span class="swatch casual"></span>Casual</span>
         </div>
 
-        <!-- Day-of-week ride volume — grouped bars -->
-        <svg class="chart" viewBox="0 0 640 360" role="img" aria-label="Number of rides by day of week, by rider type">
-          <g>
-            <line class="grid-line" x1="60" x2="620" y1="60"  y2="60"/>
-            <line class="grid-line" x1="60" x2="620" y1="120" y2="120"/>
-            <line class="grid-line" x1="60" x2="620" y1="180" y2="180"/>
-            <line class="grid-line" x1="60" x2="620" y1="240" y2="240"/>
-            <line class="axis"      x1="60" x2="620" y1="300" y2="300"/>
-            <text class="axis-text" x="50" y="64"  text-anchor="end">high</text>
-            <text class="axis-text" x="50" y="304" text-anchor="end">0</text>
-            <text class="axis-text" x="20" y="180" transform="rotate(-90 20 180)" text-anchor="middle">rides</text>
-          </g>
-
-          <!-- 7 day groups -->
-          <!-- Member is high mid-week, lower weekend; Casual is low weekday, very high weekend -->
-          <g>
-            <g transform="translate(80,0)">
-              <rect class="bar-member grow-bar" x="0"  y="120" width="22" height="180"/>
-              <rect class="bar-casual grow-bar" x="24" y="225" width="22" height="75"/>
-            </g>
-            <g transform="translate(155,0)">
-              <rect class="bar-member grow-bar" x="0"  y="92"  width="22" height="208"/>
-              <rect class="bar-casual grow-bar" x="24" y="218" width="22" height="82"/>
-            </g>
-            <g transform="translate(230,0)">
-              <rect class="bar-member grow-bar" x="0"  y="80"  width="22" height="220"/>
-              <rect class="bar-casual grow-bar" x="24" y="210" width="22" height="90"/>
-            </g>
-            <g transform="translate(305,0)">
-              <rect class="bar-member grow-bar" x="0"  y="88"  width="22" height="212"/>
-              <rect class="bar-casual grow-bar" x="24" y="200" width="22" height="100"/>
-            </g>
-            <g transform="translate(380,0)">
-              <rect class="bar-member grow-bar" x="0"  y="118" width="22" height="182"/>
-              <rect class="bar-casual grow-bar" x="24" y="170" width="22" height="130"/>
-            </g>
-            <g transform="translate(455,0)">
-              <rect class="bar-member grow-bar" x="0"  y="170" width="22" height="130"/>
-              <rect class="bar-casual grow-bar" x="24" y="80"  width="22" height="220"/>
-            </g>
-            <g transform="translate(530,0)">
-              <rect class="bar-member grow-bar" x="0"  y="180" width="22" height="120"/>
-              <rect class="bar-casual grow-bar" x="24" y="92"  width="22" height="208"/>
-            </g>
-          </g>
-
-          <g>
-            <text class="axis-text" x="103" y="320" text-anchor="middle">Mon</text>
-            <text class="axis-text" x="178" y="320" text-anchor="middle">Tue</text>
-            <text class="axis-text" x="253" y="320" text-anchor="middle">Wed</text>
-            <text class="axis-text" x="328" y="320" text-anchor="middle">Thu</text>
-            <text class="axis-text" x="403" y="320" text-anchor="middle">Fri</text>
-            <text class="axis-text bold" x="478" y="320" text-anchor="middle">Sat</text>
-            <text class="axis-text bold" x="553" y="320" text-anchor="middle">Sun</text>
-          </g>
-
-          <!-- divider showing weekday/weekend split -->
-          <line x1="442" x2="442" y1="50" y2="305" stroke="#B8AC92" stroke-dasharray="3 4" stroke-width="1"/>
-          <text class="annotation" x="408" y="55" text-anchor="end">weekdays</text>
-          <text class="annotation" x="450" y="55" fill="#D9531E">weekend</text>
+        <!-- chart:rides-by-day -->
+        <svg class="chart" viewBox="0 0 640 360" role="img" aria-label="Number of rides by day of week. Members ride more on all seven days, and casual riders come closest on Saturday and Sunday.">
+          <line class="axis" x1="60" x2="620" y1="300" y2="300"/>
+          <line class="grid-line" x1="60" x2="620" y1="220" y2="220"/>
+          <line class="grid-line" x1="60" x2="620" y1="140" y2="140"/>
+          <line class="grid-line" x1="60" x2="620" y1="60" y2="60"/>
+          <text class="axis-text" x="50" y="304" text-anchor="end">0</text>
+          <text class="axis-text" x="50" y="224" text-anchor="end">200K</text>
+          <text class="axis-text" x="50" y="144" text-anchor="end">400K</text>
+          <text class="axis-text" x="50" y="64" text-anchor="end">600K</text>
+          <text class="axis-text" x="14" y="180" transform="rotate(-90 14 180)" text-anchor="middle">rides in the year</text>
+          <g transform="translate(80,0)"><rect class="bar-member grow-bar" x="0" y="98.3" width="22" height="201.7"/><rect class="bar-casual grow-bar" x="24" y="210.4" width="22" height="89.6"/></g>
+          <text class="axis-text" x="103" y="320" text-anchor="middle">Mon</text>
+          <g transform="translate(155,0)"><rect class="bar-member grow-bar" x="0" y="77.9" width="22" height="222.1"/><rect class="bar-casual grow-bar" x="24" y="212.9" width="22" height="87.1"/></g>
+          <text class="axis-text" x="178" y="320" text-anchor="middle">Tue</text>
+          <g transform="translate(230,0)"><rect class="bar-member grow-bar" x="0" y="86.4" width="22" height="213.6"/><rect class="bar-casual grow-bar" x="24" y="215.4" width="22" height="84.6"/></g>
+          <text class="axis-text" x="253" y="320" text-anchor="middle">Wed</text>
+          <g transform="translate(305,0)"><rect class="bar-member grow-bar" x="0" y="77.1" width="22" height="222.9"/><rect class="bar-casual grow-bar" x="24" y="201.7" width="22" height="98.3"/></g>
+          <text class="axis-text" x="328" y="320" text-anchor="middle">Thu</text>
+          <g transform="translate(380,0)"><rect class="bar-member grow-bar" x="0" y="90.3" width="22" height="209.7"/><rect class="bar-casual grow-bar" x="24" y="177" width="22" height="123"/></g>
+          <text class="axis-text" x="403" y="320" text-anchor="middle">Fri</text>
+          <g transform="translate(455,0)"><rect class="bar-member grow-bar" x="0" y="124" width="22" height="176"/><rect class="bar-casual grow-bar" x="24" y="142.8" width="22" height="157.2"/></g>
+          <text class="axis-text bold" x="478" y="320" text-anchor="middle">Sat</text>
+          <g transform="translate(530,0)"><rect class="bar-member grow-bar" x="0" y="146.3" width="22" height="153.7"/><rect class="bar-casual grow-bar" x="24" y="171" width="22" height="129"/></g>
+          <text class="axis-text bold" x="553" y="320" text-anchor="middle">Sun</text>
+          <line x1="442" x2="442" y1="50" y2="300" stroke="#B8AC92" stroke-dasharray="3 4" stroke-width="1"/>
+          <text class="annotation" x="434" y="50" text-anchor="end">weekdays</text>
+          <text class="annotation" x="450" y="50" text-anchor="start">weekend</text>
         </svg>
+        <!-- /chart:rides-by-day -->
 
         <div class="figure-cap">
           <span>Fig. 03 · Ride volume by day</span>
-          <span class="right">Casual volume overtakes members on Sat &amp; Sun</span>
+          <span class="right">Source: Divvy trip data, Nov ’24 – Oct ’25</span>
         </div>
       </div>
     </div>
@@ -1067,9 +981,10 @@
         <h2>Both segments peak in summer. <em>Casuals swing harder.</em></h2>
         <div class="body">
           <p class="lede">
-            Both groups bottom out in January and crest in July. The casual
-            curve, though, is much steeper — a roughly <strong>6–8×</strong>
-            winter-to-summer swing, versus 3–4× for members.
+            Both groups bottom out in January and crest in August. The casual
+            curve, though, is much steeper: August has about
+            <strong>14×</strong> the casual rides of January, versus 4× for
+            members.
           </p>
           <p>
             That means the conversion window is real and bounded: marketing
@@ -1085,56 +1000,46 @@
           <span><span class="swatch casual"></span>Casual</span>
         </div>
 
-        <!-- Monthly seasonality -->
-        <svg class="chart" viewBox="0 0 640 360" role="img" aria-label="Rides by month, both rider types">
-          <g>
-            <line class="grid-line" x1="60" x2="620" y1="60"  y2="60"/>
-            <line class="grid-line" x1="60" x2="620" y1="120" y2="120"/>
-            <line class="grid-line" x1="60" x2="620" y1="180" y2="180"/>
-            <line class="grid-line" x1="60" x2="620" y1="240" y2="240"/>
-            <line class="axis"      x1="60" x2="620" y1="300" y2="300"/>
-            <text class="axis-text" x="50" y="64"  text-anchor="end">high</text>
-            <text class="axis-text" x="50" y="304" text-anchor="end">0</text>
-          </g>
-
-          <!-- 12 month points; x = 60..620 step ~50.9 -->
-          <!-- Member: 3-4x swing -->
-          <path class="area-member"
-                d="M60,250 L111,240 L162,210 L212,170 L263,120 L314,90  L365,80  L416,95  L466,140 L517,190 L568,230 L619,260 L619,300 L60,300 Z"/>
-          <path class="line-member draw-on-view"
-                d="M60,250 L111,240 L162,210 L212,170 L263,120 L314,90  L365,80  L416,95  L466,140 L517,190 L568,230 L619,260"/>
-
-          <!-- Casual: 6-8x swing -->
-          <path class="area-casual"
-                d="M60,288 L111,285 L162,250 L212,180 L263,110 L314,75  L365,65  L416,82  L466,135 L517,210 L568,265 L619,288 L619,300 L60,300 Z"/>
-          <path class="line-casual draw-on-view"
-                d="M60,288 L111,285 L162,250 L212,180 L263,110 L314,75  L365,65  L416,82  L466,135 L517,210 L568,265 L619,288"/>
-
-          <!-- highlight the May–July ramp -->
-          <rect x="212" y="50" width="153" height="250" fill="#F6E27A" opacity="0.18"/>
-          <text class="annotation" x="289" y="44" text-anchor="middle">may → jul ramp</text>
-
-          <!-- month labels -->
-          <g>
-            <text class="axis-text" x="60"  y="320" text-anchor="middle">N</text>
-            <text class="axis-text" x="111" y="320" text-anchor="middle">D</text>
-            <text class="axis-text" x="162" y="320" text-anchor="middle">J</text>
-            <text class="axis-text" x="212" y="320" text-anchor="middle">F</text>
-            <text class="axis-text" x="263" y="320" text-anchor="middle">M</text>
-            <text class="axis-text" x="314" y="320" text-anchor="middle">A</text>
-            <text class="axis-text" x="365" y="320" text-anchor="middle">M</text>
-            <text class="axis-text" x="416" y="320" text-anchor="middle">J</text>
-            <text class="axis-text" x="466" y="320" text-anchor="middle">J</text>
-            <text class="axis-text" x="517" y="320" text-anchor="middle">A</text>
-            <text class="axis-text" x="568" y="320" text-anchor="middle">S</text>
-            <text class="axis-text" x="619" y="320" text-anchor="middle">O</text>
-            <text class="axis-text" x="340" y="345" text-anchor="middle">month (Nov 2024 – Oct 2025)</text>
-          </g>
+        <!-- chart:rides-by-month -->
+        <svg class="chart" viewBox="0 0 640 360" role="img" aria-label="Rides by month. Both groups are lowest in January and highest in August, and casual riding rises much more steeply.">
+          <rect x="365.5" y="50" width="101.8" height="250" fill="#F6E27A" opacity="0.28"/>
+          <line class="axis" x1="60" x2="620" y1="300" y2="300"/>
+          <line class="grid-line" x1="60" x2="620" y1="252" y2="252"/>
+          <line class="grid-line" x1="60" x2="620" y1="204" y2="204"/>
+          <line class="grid-line" x1="60" x2="620" y1="156" y2="156"/>
+          <line class="grid-line" x1="60" x2="620" y1="108" y2="108"/>
+          <line class="grid-line" x1="60" x2="620" y1="60" y2="60"/>
+          <text class="axis-text" x="50" y="304" text-anchor="end">0</text>
+          <text class="axis-text" x="50" y="256" text-anchor="end">100K</text>
+          <text class="axis-text" x="50" y="208" text-anchor="end">200K</text>
+          <text class="axis-text" x="50" y="160" text-anchor="end">300K</text>
+          <text class="axis-text" x="50" y="112" text-anchor="end">400K</text>
+          <text class="axis-text" x="50" y="64" text-anchor="end">500K</text>
+          <text class="axis-text" x="14" y="180" transform="rotate(-90 14 180)" text-anchor="middle">rides in the month</text>
+          <path class="area-member" d="M60.0,185.4 L110.9,234.0 L161.8,246.1 L212.7,241.4 L263.6,199.9 L314.5,176.2 L365.5,149.3 L416.4,117.8 L467.3,93.4 L518.2,87.3 L569.1,88.3 L620.0,101.3 L620,300 L60,300 Z"/>
+          <path class="line-member draw-on-view" d="M60.0,185.4 L110.9,234.0 L161.8,246.1 L212.7,241.4 L263.6,199.9 L314.5,176.2 L365.5,149.3 L416.4,117.8 L467.3,93.4 L518.2,87.3 L569.1,88.3 L620.0,101.3"/>
+          <path class="area-casual" d="M60.0,256.5 L110.9,282.1 L161.8,288.8 L212.7,287.0 L263.6,260.2 L314.5,249.5 L365.5,215.7 L416.4,166.2 L467.3,151.9 L518.2,144.7 L569.1,177.7 L620.0,197.1 L620,300 L60,300 Z"/>
+          <path class="line-casual draw-on-view" d="M60.0,256.5 L110.9,282.1 L161.8,288.8 L212.7,287.0 L263.6,260.2 L314.5,249.5 L365.5,215.7 L416.4,166.2 L467.3,151.9 L518.2,144.7 L569.1,177.7 L620.0,197.1"/>
+          <text class="annotation" x="416.4" y="44" text-anchor="middle">may → jul</text>
+          <text class="axis-text" x="60.0" y="320" text-anchor="middle">N</text>
+          <text class="axis-text" x="110.9" y="320" text-anchor="middle">D</text>
+          <text class="axis-text" x="161.8" y="320" text-anchor="middle">J</text>
+          <text class="axis-text" x="212.7" y="320" text-anchor="middle">F</text>
+          <text class="axis-text" x="263.6" y="320" text-anchor="middle">M</text>
+          <text class="axis-text" x="314.5" y="320" text-anchor="middle">A</text>
+          <text class="axis-text" x="365.5" y="320" text-anchor="middle">M</text>
+          <text class="axis-text" x="416.4" y="320" text-anchor="middle">J</text>
+          <text class="axis-text" x="467.3" y="320" text-anchor="middle">J</text>
+          <text class="axis-text" x="518.2" y="320" text-anchor="middle">A</text>
+          <text class="axis-text" x="569.1" y="320" text-anchor="middle">S</text>
+          <text class="axis-text" x="620.0" y="320" text-anchor="middle">O</text>
+          <text class="axis-text" x="340" y="345" text-anchor="middle">month (Nov 2024 – Oct 2025)</text>
         </svg>
+        <!-- /chart:rides-by-month -->
 
         <div class="figure-cap">
           <span>Fig. 04 · Monthly ride volume</span>
-          <span class="right">Front-load marketing in spring</span>
+          <span class="right">Source: Divvy trip data, Nov ’24 – Oct ’25</span>
         </div>
       </div>
     </div>
@@ -1147,85 +1052,63 @@
     <div class="finding-grid">
       <div class="reveal">
         <div class="eyebrow"><span class="num">05</span> Geography</div>
-        <h2>Casual rides cluster at <em>the lakefront.</em></h2>
+        <h2>The busiest casual stations are on or near <em>the lakefront.</em></h2>
         <div class="body">
           <p class="lede">
-            The top casual start stations are dominated by Streeter Drive,
-            DuSable Lake Shore stations, Millennium Park, and Navy Pier —
+            The top casual start stations are led by Navy Pier, the DuSable
+            Lake Shore stations, Oak Street, and Millennium Park —
             <strong>all leisure and tourist locations</strong>.
           </p>
           <p>
-            Member rides, by contrast, are far more evenly distributed
-            across the network. The geography itself tells you where to
-            spend the marketing dollar.
+            The top 15 stations hold 17% of casual rides with a known start.
+            Members’ own top 15 hold 11%. Navy Pier includes rides logged
+            under its former name, Streeter Dr &amp; Grand Ave, which Divvy
+            changed in July 2025.
           </p>
         </div>
       </div>
 
       <div class="figure reveal">
-        <!-- Horizontal bar chart of top casual stations -->
-        <svg class="chart" viewBox="0 0 640 380" role="img" aria-label="Top start stations for casual riders">
-          <g>
-            <!-- bars; x labels on left, bar width represents volume -->
-            <!-- station 1 — biggest -->
-            <g transform="translate(0,30)">
-              <text class="axis-text bold" x="240" y="14" text-anchor="end">Streeter Dr &amp; Grand Ave</text>
-              <rect class="bar-casual grow-barh" x="250" y="0" width="360" height="22"/>
-              <text class="data-label" x="618" y="16" text-anchor="end" fill="#fff">100</text>
-            </g>
-            <g transform="translate(0,62)">
-              <text class="axis-text" x="240" y="14" text-anchor="end">DuSable LSD &amp; Monroe St</text>
-              <rect class="bar-casual grow-barh" x="250" y="0" width="290" height="22"/>
-              <text class="data-label" x="548" y="16" text-anchor="end" fill="#fff">82</text>
-            </g>
-            <g transform="translate(0,94)">
-              <text class="axis-text" x="240" y="14" text-anchor="end">Michigan Ave &amp; Oak St</text>
-              <rect class="bar-casual grow-barh" x="250" y="0" width="245" height="22"/>
-              <text class="data-label" x="503" y="16" text-anchor="end" fill="#fff">71</text>
-            </g>
-            <g transform="translate(0,126)">
-              <text class="axis-text" x="240" y="14" text-anchor="end">Millennium Park</text>
-              <rect class="bar-casual grow-barh" x="250" y="0" width="222" height="22"/>
-              <text class="data-label" x="480" y="16" text-anchor="end" fill="#fff">66</text>
-            </g>
-            <g transform="translate(0,158)">
-              <text class="axis-text" x="240" y="14" text-anchor="end">DuSable LSD &amp; North Blvd</text>
-              <rect class="bar-casual grow-barh" x="250" y="0" width="198" height="22"/>
-              <text class="data-label" x="456" y="16" text-anchor="end" fill="#fff">59</text>
-            </g>
-            <g transform="translate(0,190)">
-              <text class="axis-text" x="240" y="14" text-anchor="end">Theater on the Lake</text>
-              <rect class="bar-casual grow-barh" x="250" y="0" width="172" height="22"/>
-              <text class="data-label" x="430" y="16" text-anchor="end" fill="#fff">52</text>
-            </g>
-            <g transform="translate(0,222)">
-              <text class="axis-text" x="240" y="14" text-anchor="end">Wells St &amp; Concord Ln</text>
-              <rect class="bar-casual grow-barh" x="250" y="0" width="148" height="22"/>
-              <text class="data-label" x="406" y="16" text-anchor="end" fill="#fff">46</text>
-            </g>
-            <g transform="translate(0,254)">
-              <text class="axis-text" x="240" y="14" text-anchor="end">Indiana Ave &amp; Roosevelt Rd</text>
-              <rect class="bar-casual grow-barh" x="250" y="0" width="128" height="22"/>
-              <text class="data-label" x="386" y="16" text-anchor="end" fill="#fff">41</text>
-            </g>
-            <g transform="translate(0,286)">
-              <text class="axis-text" x="240" y="14" text-anchor="end">Clark St &amp; Lincoln Ave</text>
-              <rect class="bar-casual grow-barh" x="250" y="0" width="108" height="22"/>
-              <text class="data-label" x="366" y="16" text-anchor="end" fill="#fff">36</text>
-            </g>
-            <g transform="translate(0,318)">
-              <text class="axis-text" x="240" y="14" text-anchor="end">Adler Planetarium</text>
-              <rect class="bar-casual grow-barh" x="250" y="0" width="92" height="22"/>
-              <text class="data-label" x="350" y="16" text-anchor="end" fill="#fff">31</text>
-            </g>
-          </g>
+        <!-- chart:top-stations -->
+        <svg class="chart" viewBox="0 0 640 380" role="img" aria-label="The ten busiest start stations for casual riders, led by Navy Pier.">
+          <text class="axis-text bold" x="240" y="45" text-anchor="end">Navy Pier</text>
+          <text class="axis-text" x="240" y="77" text-anchor="end">DuSable LSD &amp; Monroe St</text>
+          <text class="axis-text" x="240" y="109" text-anchor="end">Michigan Ave &amp; Oak St</text>
+          <text class="axis-text" x="240" y="141" text-anchor="end">DuSable LSD &amp; North Blvd</text>
+          <text class="axis-text" x="240" y="173" text-anchor="end">Millennium Park</text>
+          <text class="axis-text" x="240" y="205" text-anchor="end">Shedd Aquarium</text>
+          <text class="axis-text" x="240" y="237" text-anchor="end">Dusable Harbor</text>
+          <text class="axis-text" x="240" y="269" text-anchor="end">Theater on the Lake</text>
+          <text class="axis-text" x="240" y="301" text-anchor="end">Michigan Ave &amp; 8th St</text>
+          <text class="axis-text" x="240" y="333" text-anchor="end">Montrose Harbor</text>
+          <rect class="bar-casual grow-barh" x="250" y="30" width="310.0" height="22"/>
+          <rect class="bar-casual grow-barh" x="250" y="62" width="188.2" height="22"/>
+          <rect class="bar-casual grow-barh" x="250" y="94" width="135.8" height="22"/>
+          <rect class="bar-casual grow-barh" x="250" y="126" width="117.0" height="22"/>
+          <rect class="bar-casual grow-barh" x="250" y="158" width="116.1" height="22"/>
+          <rect class="bar-casual grow-barh" x="250" y="190" width="104.1" height="22"/>
+          <rect class="bar-casual grow-barh" x="250" y="222" width="96.0" height="22"/>
+          <rect class="bar-casual grow-barh" x="250" y="254" width="95.1" height="22"/>
+          <rect class="bar-casual grow-barh" x="250" y="286" width="67.8" height="22"/>
+          <rect class="bar-casual grow-barh" x="250" y="318" width="63.4" height="22"/>
+          <text class="data-label" x="566.0" y="45" text-anchor="start">50,472</text>
+          <text class="data-label" x="444.2" y="77" text-anchor="start">30,645</text>
+          <text class="data-label" x="391.8" y="109" text-anchor="start">22,109</text>
+          <text class="data-label" x="373.0" y="141" text-anchor="start">19,049</text>
+          <text class="data-label" x="372.1" y="173" text-anchor="start">18,906</text>
+          <text class="data-label" x="360.1" y="205" text-anchor="start">16,949</text>
+          <text class="data-label" x="352.0" y="237" text-anchor="start">15,636</text>
+          <text class="data-label" x="351.1" y="269" text-anchor="start">15,491</text>
+          <text class="data-label" x="323.8" y="301" text-anchor="start">11,034</text>
+          <text class="data-label" x="319.4" y="333" text-anchor="start">10,317</text>
           <line class="axis" x1="250" x2="250" y1="20" y2="350"/>
-          <text class="axis-text" x="430" y="370" text-anchor="middle">share of top-15 casual rides (indexed, max = 100)</text>
+          <text class="axis-text" x="430" y="370" text-anchor="middle">casual rides started (10 busiest stations)</text>
         </svg>
+        <!-- /chart:top-stations -->
 
         <div class="figure-cap">
           <span>Fig. 05 · Top casual start stations</span>
-          <span class="right">Lakefront / tourist clusters</span>
+          <span class="right">Source: Divvy trip data, Nov ’24 – Oct ’25</span>
         </div>
       </div>
     </div>
@@ -1260,12 +1143,12 @@
             <tr style="border-bottom: 1px solid var(--rule);">
               <td style="padding: 16px 0; color: var(--muted); font-family: var(--sans); font-size: 13px;">Avg ride length</td>
               <td style="padding: 16px 0;">~12 min</td>
-              <td style="padding: 16px 0;"><em style="color:var(--casual);">~22+ min</em></td>
+              <td style="padding: 16px 0;"><em style="color:var(--casual);">~20 min</em></td>
             </tr>
             <tr style="border-bottom: 1px solid var(--rule);">
               <td style="padding: 16px 0; color: var(--muted); font-family: var(--sans); font-size: 13px;">Peak hours</td>
               <td style="padding: 16px 0;">8 AM, 5 PM</td>
-              <td style="padding: 16px 0;">2–4 PM</td>
+              <td style="padding: 16px 0;">5 PM</td>
             </tr>
             <tr style="border-bottom: 1px solid var(--rule);">
               <td style="padding: 16px 0; color: var(--muted); font-family: var(--sans); font-size: 13px;">Peak days</td>
@@ -1273,9 +1156,9 @@
               <td style="padding: 16px 0;"><em style="color:var(--casual);">Sat, Sun</em></td>
             </tr>
             <tr style="border-bottom: 1px solid var(--rule);">
-              <td style="padding: 16px 0; color: var(--muted); font-family: var(--sans); font-size: 13px;">Spatial pattern</td>
-              <td style="padding: 16px 0;">Distributed</td>
-              <td style="padding: 16px 0;">Lakefront / tourist</td>
+              <td style="padding: 16px 0; color: var(--muted); font-family: var(--sans); font-size: 13px;">Share of rides at top 15 stations</td>
+              <td style="padding: 16px 0;">11%</td>
+              <td style="padding: 16px 0;">17%, mostly lakefront / tourist</td>
             </tr>
             <tr>
               <td style="padding: 16px 0; color: var(--muted); font-family: var(--sans); font-size: 13px;">Use case</td>
@@ -1303,8 +1186,9 @@
         <h3>Launch a “Weekend &amp; Leisure” membership tier</h3>
         <p>
           A standard annual membership is built for daily commuters — casuals
-          don’t see themselves in that product. Price a Fri–Sun unlimited
-          tier (Mar–Oct, 60-min rides) to beat 2–3 day-pass purchases per
+          don’t see themselves in that product. Offer a Fri–Sun unlimited
+          tier (Mar–Oct, 60-min rides). It has to cost less than the full
+          annual plan ($143.90 in December 2026), so under about $18 a
           month. Sell against a need they’re already demonstrating.
         </p>
         <span class="tag">Pricing · Product</span>
@@ -1326,8 +1210,8 @@
         <span class="rec-num">3</span>
         <h3>Front-load the conversion push, May → July</h3>
         <p>
-          Casual ridership roughly triples between April and July. A May
-          convert captures three more months of value than an August one.
+          Casual ridership roughly triples between April and July. A rider
+          who joins in May has the whole summer ahead to use the membership.
           Front-load the budget into spring; lead with cost-per-ride math,
           not commuting benefits.
         </p>
@@ -1365,8 +1249,8 @@
         <p class="body" style="margin-top: 28px;">
           Cleaning rules: drop rows with missing timestamps, drop rides
           under 1 minute (false starts) or over 24 hours (lost bikes),
-          enforce membership-type sanity. Roughly 1–2% of records are
-          filtered, matching loss rates in published Divvy analyses.
+          enforce membership-type sanity. These rules remove 2.7% of
+          records and keep 5.42 million rides.
         </p>
       </div>
 
@@ -1382,7 +1266,7 @@
           <span class="step-num">02</span>
           <div>
             <div class="step-title">Clean &amp; combine</div>
-            <div class="step-desc"><code>02_clean_and_combine.R</code> · explicit column types, <code>bind_rows</code>, engineer <code>ride_length_min</code>, <code>day_of_week</code>, <code>hour_of_day</code>, <code>season</code>.</div>
+            <div class="step-desc"><code>02_clean_and_combine.R</code> · explicit column types, <code>bind_rows</code>, engineer <code>ride_length_min</code>, <code>day_of_week</code>, <code>hour_of_day</code>, <code>month</code>, <code>season</code>.</div>
           </div>
         </div>
         <div class="pipeline-step">
@@ -1401,6 +1285,13 @@
         </div>
         <div class="pipeline-step">
           <span class="step-num">05</span>
+          <div>
+            <div class="step-title">Web charts</div>
+            <div class="step-desc"><code>05_web_charts.R</code> · draws the five charts on this page from the summary CSVs.</div>
+          </div>
+        </div>
+        <div class="pipeline-step">
+          <span class="step-num">06</span>
           <div>
             <div class="step-title">Orchestrate</div>
             <div class="step-desc"><code>run_all.R</code> · single entry point. Idempotent. ~10 min on a laptop.</div>

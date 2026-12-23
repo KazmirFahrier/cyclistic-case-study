@@ -1,7 +1,7 @@
 # =============================================================================
 # 01_download_data.R
 # Cyclistic Case Study — Download 12 months of Divvy trip data
-# Window: November 2024 through October 2025 (most recent 12 months)
+# Window: November 2024 through October 2025 (12 months)
 # =============================================================================
 
 library(here)
@@ -18,6 +18,10 @@ months <- c(
 )
 
 base_url <- "https://divvy-tripdata.s3.amazonaws.com/"
+
+# R stops a download after 60 seconds by default, which is too short for the
+# larger summer files on a slow connection.
+options(timeout = max(600, getOption("timeout")))
 
 for (m in months) {
   zip_name  <- paste0(m, "-divvy-tripdata.zip")

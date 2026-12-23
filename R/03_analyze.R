@@ -8,7 +8,15 @@ library(tidyverse)
 library(here)
 library(scales)
 
-trips <- readRDS(here("data", "processed", "trips_clean.rds"))
+trips <- readRDS(here("data", "processed", "trips_clean.rds")) |>
+  # Divvy renamed Streeter Dr & Grand Ave to Navy Pier on July 24-25, 2025. The
+  # position and the station code (CHI01747) stayed the same, so count it once.
+  # The smaller "Streeter Dr/Grand Ave" dock nearby had its own code, so it stays
+  # separate.
+  mutate(start_station_name = if_else(
+    start_station_name %in% c("Streeter Dr & Grand Ave", "NAVY PIER"),
+    "Navy Pier", start_station_name
+  ))
 
 # -----------------------------------------------------------------------------
 # 1. Headline numbers
@@ -80,6 +88,18 @@ by_bike <- trips |>
 
 write_csv(by_bike, here("data", "processed", "summary_by_bike.csv"))
 
+length_by_bike <- trips |>
+  group_by(member_casual, rideable_type) |>
+  summarise(
+    rides           = n(),
+    avg_ride_min    = mean(ride_length_min),
+    median_ride_min = median(ride_length_min),
+    .groups = "drop"
+  )
+
+write_csv(length_by_bike,
+          here("data", "processed", "summary_length_by_bike.csv"))
+
 # -----------------------------------------------------------------------------
 # 6. Top start stations for casual riders (conversion-targeting opportunity)
 # -----------------------------------------------------------------------------
@@ -90,5 +110,25 @@ top_casual_stations <- trips |>
 
 write_csv(top_casual_stations,
           here("data", "processed", "top_casual_stations.csv"))
+
+# -----------------------------------------------------------------------------
+# 7. How concentrated is each group? Share of rides at its own top 15 stations
+# -----------------------------------------------------------------------------
+station_share <- trips |>
+  count(member_casual, start_station_name, name = "n", sort = TRUE) |>
+  group_by(member_casual) |>
+  summarise(
+    rides              = sum(n),
+    rides_with_station = sum(n[!is.na(start_station_name)]),
+    top_15_rides       = sum(head(n[!is.na(start_station_name)], 15)),
+    .groups = "drop"
+  ) |>
+  mutate(
+    share_with_station = rides_with_station / rides,
+    top_15_share       = top_15_rides / rides_with_station
+  )
+
+write_csv(station_share,
+          here("data", "processed", "summary_station_share.csv"))
 
 message("Analysis complete. Summaries written to data/processed/")
