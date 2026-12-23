@@ -21,9 +21,9 @@ stopifnot(length(csv_files) == 12)
 
 message("Reading ", length(csv_files), " files ...")
 
-# Force consistent column types — start_station_id and end_station_id are
-# sometimes parsed as numeric on months with no alphanumeric ids, which
-# breaks the row bind. Naming every column type avoids the guess.
+# Set every column type by name. Station IDs mix digits and text. If a month
+# ever held only digits, read_csv would guess a number and the files would no
+# longer stack. No month in this window does, so this is a safeguard.
 col_types <- cols(
   ride_id            = col_character(),
   rideable_type      = col_character(),
