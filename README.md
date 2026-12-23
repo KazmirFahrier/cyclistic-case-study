@@ -52,7 +52,8 @@ cyclistic-case-study/
 
 ## How to Reproduce
 
-**Requirements:** R ≥ 4.2, ~3 GB free disk space, ~10 min runtime.
+**Requirements:** R ≥ 4.2, ggplot2 ≥ 3.4, ~3 GB free disk space, ~10 min runtime.
+Tested with R 4.3.3 and ggplot2 3.4.4, and with R 4.6.2 and ggplot2 4.0.5.
 
 ```r
 # From an R session opened at the repo root:
