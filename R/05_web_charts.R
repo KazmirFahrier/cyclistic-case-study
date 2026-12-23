@@ -7,6 +7,7 @@
 # =============================================================================
 
 library(tidyverse)
+library(lubridate)
 library(here)
 library(scales)
 
@@ -205,8 +206,8 @@ insert_chart <- function(html, name, chart) {
   open  <- str_c("<!-- chart:", name, " -->")
   close <- str_c("<!-- /chart:", name, " -->")
   stopifnot(str_count(html, fixed(open)) == 1, str_count(html, fixed(close)) == 1)
-  before <- str_split_i(html, fixed(open), 1)
-  after  <- str_split_i(html, fixed(close), 2)
+  before <- str_split_fixed(html, fixed(open), 2)[, 1]
+  after  <- str_split_fixed(html, fixed(close), 2)[, 2]
   body   <- str_c("        ", chart, collapse = "\n")
   str_c(before, open, "\n", body, "\n        ", close, after)
 }

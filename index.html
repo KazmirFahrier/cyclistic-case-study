@@ -351,7 +351,10 @@
     gap: clamp(40px, 6vw, 90px);
     align-items: start;
   }
-  @media (max-width: 980px){ .finding-grid{ grid-template-columns: 1fr; } }
+  .finding-grid.even{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  @media (max-width: 980px){
+    .finding-grid, .finding-grid.even{ grid-template-columns: minmax(0, 1fr); }
+  }
 
   .figure{
     background: var(--paper-warm);
@@ -733,7 +736,7 @@
 <!-- ===================== THE QUESTION ===================== -->
 <section>
   <div class="wrap">
-    <div class="finding-grid" style="grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);">
+    <div class="finding-grid even">
       <div class="reveal">
         <div class="eyebrow"><span class="num">§</span> The brief</div>
         <h2>One question, asked of <em>five million rides.</em></h2>
@@ -1118,7 +1121,7 @@
 <!-- ===================== SUMMARY TABLE ===================== -->
 <section>
   <div class="wrap finding">
-    <div class="reveal" style="display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); gap: clamp(40px,6vw,90px); align-items:start;">
+    <div class="finding-grid reveal">
       <div>
         <div class="eyebrow"><span class="num">∑</span> The summary</div>
         <h2>Same product. <em>Different jobs.</em></h2>
@@ -1134,35 +1137,35 @@
         <table style="width:100%; border-collapse: collapse; font-size: 15px;">
           <thead>
             <tr style="border-bottom: 2px solid var(--ink);">
-              <th style="text-align:left; padding: 12px 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 500;">Dimension</th>
-              <th style="text-align:left; padding: 12px 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--member); font-weight: 600;">Members</th>
+              <th style="text-align:left; padding: 12px 14px 12px 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 500;">Dimension</th>
+              <th style="text-align:left; padding: 12px 14px 12px 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--member); font-weight: 600;">Members</th>
               <th style="text-align:left; padding: 12px 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--casual); font-weight: 600;">Casuals</th>
             </tr>
           </thead>
           <tbody style="font-family: var(--display); font-weight: 380;">
             <tr style="border-bottom: 1px solid var(--rule);">
-              <td style="padding: 16px 0; color: var(--muted); font-family: var(--sans); font-size: 13px;">Avg ride length</td>
-              <td style="padding: 16px 0;">~12 min</td>
+              <td style="padding: 16px 14px 16px 0; color: var(--muted); font-family: var(--sans); font-size: 13px;">Avg ride length</td>
+              <td style="padding: 16px 14px 16px 0;">~12 min</td>
               <td style="padding: 16px 0;"><em style="color:var(--casual);">~20 min</em></td>
             </tr>
             <tr style="border-bottom: 1px solid var(--rule);">
-              <td style="padding: 16px 0; color: var(--muted); font-family: var(--sans); font-size: 13px;">Peak hours</td>
-              <td style="padding: 16px 0;">8 AM, 5 PM</td>
+              <td style="padding: 16px 14px 16px 0; color: var(--muted); font-family: var(--sans); font-size: 13px;">Peak hours</td>
+              <td style="padding: 16px 14px 16px 0;">8 AM, 5 PM</td>
               <td style="padding: 16px 0;">5 PM</td>
             </tr>
             <tr style="border-bottom: 1px solid var(--rule);">
-              <td style="padding: 16px 0; color: var(--muted); font-family: var(--sans); font-size: 13px;">Peak days</td>
-              <td style="padding: 16px 0;">Tue – Thu</td>
+              <td style="padding: 16px 14px 16px 0; color: var(--muted); font-family: var(--sans); font-size: 13px;">Peak days</td>
+              <td style="padding: 16px 14px 16px 0;">Tue – Thu</td>
               <td style="padding: 16px 0;"><em style="color:var(--casual);">Sat, Sun</em></td>
             </tr>
             <tr style="border-bottom: 1px solid var(--rule);">
-              <td style="padding: 16px 0; color: var(--muted); font-family: var(--sans); font-size: 13px;">Share of rides at top 15 stations</td>
-              <td style="padding: 16px 0;">11%</td>
+              <td style="padding: 16px 14px 16px 0; color: var(--muted); font-family: var(--sans); font-size: 13px;">Share of rides at top 15 stations</td>
+              <td style="padding: 16px 14px 16px 0;">11%</td>
               <td style="padding: 16px 0;">17%, mostly lakefront / tourist</td>
             </tr>
             <tr>
-              <td style="padding: 16px 0; color: var(--muted); font-family: var(--sans); font-size: 13px;">Use case</td>
-              <td style="padding: 16px 0;">Commuting</td>
+              <td style="padding: 16px 14px 16px 0; color: var(--muted); font-family: var(--sans); font-size: 13px;">Use case</td>
+              <td style="padding: 16px 14px 16px 0;">Commuting</td>
               <td style="padding: 16px 0;"><em style="color:var(--casual);">Leisure / sightseeing</em></td>
             </tr>
           </tbody>
