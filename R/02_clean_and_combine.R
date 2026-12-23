@@ -2,12 +2,18 @@
 # 02_clean_and_combine.R
 # Combine 12 monthly CSVs, clean, and engineer analysis columns.
 # Output: data/processed/trips_clean.rds
+#         data/processed/summary_cleaning.csv
 # =============================================================================
 
 library(tidyverse)
 library(lubridate)
 library(here)
 library(janitor)
+
+# Study window. Divvy files a ride under the month it ended in, so the November
+# 2024 file also holds a few rides that started on October 31.
+window_start <- ymd("2024-11-01", tz = "UTC")
+window_end   <- ymd("2025-11-01", tz = "UTC")
 
 raw_dir <- here("data", "raw")
 csv_files <- list.files(raw_dir, pattern = "divvy-tripdata\\.csv$", full.names = TRUE)
@@ -17,7 +23,7 @@ message("Reading ", length(csv_files), " files ...")
 
 # Force consistent column types — start_station_id and end_station_id are
 # sometimes parsed as numeric on months with no alphanumeric ids, which
-# breaks bind_rows. Read everything as character and coerce later.
+# breaks the row bind. Naming every column type avoids the guess.
 col_types <- cols(
   ride_id            = col_character(),
   rideable_type      = col_character(),
@@ -38,7 +44,13 @@ trips_raw <- csv_files |>
   map_dfr(~ read_csv(.x, col_types = col_types, progress = FALSE)) |>
   clean_names()
 
-message("Combined rows: ", scales::comma(nrow(trips_raw)))
+n_raw <- nrow(trips_raw)
+
+# This window has no repeated ride IDs. Other windows do, at the border between
+# two monthly files.
+trips_raw <- trips_raw |> distinct(ride_id, .keep_all = TRUE)
+
+message("Combined rows: ", scales::comma(n_raw))
 
 # -----------------------------------------------------------------------------
 # Cleaning
@@ -47,7 +59,7 @@ trips <- trips_raw |>
   mutate(
     ride_length_min = as.numeric(difftime(ended_at, started_at, units = "mins")),
     day_of_week     = wday(started_at, label = TRUE, abbr = FALSE,
-                           week_start = 1),
+                           week_start = 1, locale = "C"),
     hour_of_day     = hour(started_at),
     month           = floor_date(started_at, unit = "month"),
     season = case_when(
@@ -62,15 +74,22 @@ trips <- trips_raw |>
   # bikes per Divvy documentation). Drop rows with missing timestamps.
   filter(
     !is.na(started_at), !is.na(ended_at),
+    started_at >= window_start, started_at < window_end,
     ride_length_min >= 1,
     ride_length_min <= 1440,
     member_casual %in% c("member", "casual")
   )
 
-removed <- nrow(trips_raw) - nrow(trips)
+removed <- n_raw - nrow(trips)
 message("Removed ", scales::comma(removed),
-        " rows (", scales::percent(removed / nrow(trips_raw), 0.1), ")")
+        " rows (", scales::percent(removed / n_raw, 0.1), ")")
 message("Final rows: ", scales::comma(nrow(trips)))
+
+write_csv(
+  tibble(rows_read = n_raw, rows_removed = removed, rows_kept = nrow(trips),
+         share_removed = removed / n_raw),
+  here("data", "processed", "summary_cleaning.csv")
+)
 
 # Save the cleaned dataset
 saveRDS(trips, here("data", "processed", "trips_clean.rds"))

@@ -11,7 +11,7 @@ library(scales)
 fig_dir <- here("output", "figures")
 dir.create(fig_dir, showWarnings = FALSE, recursive = TRUE)
 
-# Brand palette — Cyclistic-style teal vs. coral for casual
+# Palette — blue for members, orange for casual riders
 pal <- c(member = "#1F77B4", casual = "#FF7F0E")
 
 theme_cyclistic <- function() {
@@ -47,7 +47,7 @@ p1 <- ggplot(by_dow, aes(day_of_week, rides, fill = member_casual)) +
   scale_y_continuous(labels = comma) +
   scale_fill_manual(values = pal) +
   labs(
-    title    = "Members ride on weekdays. Casuals ride on weekends.",
+    title    = "Members lead every day. Casuals come closest on weekends.",
     subtitle = "Ride volume by rider type and day of week",
     x = NULL, y = "Rides",
     caption  = caption_txt
@@ -63,7 +63,7 @@ p2 <- ggplot(by_dow, aes(day_of_week, avg_ride_min, fill = member_casual)) +
   geom_col(position = position_dodge(width = 0.8), width = 0.75) +
   scale_fill_manual(values = pal) +
   labs(
-    title    = "Casual rides last roughly twice as long as member rides.",
+    title    = "Casual rides average about 65% longer than member rides.",
     subtitle = "Average ride length (minutes) by rider type and day of week",
     x = NULL, y = "Avg ride length (min)",
     caption  = caption_txt
@@ -86,7 +86,7 @@ p3 <- ggplot(by_hour, aes(hour_of_day, rides, color = member_casual)) +
   scale_y_continuous(labels = comma) +
   labs(
     title    = "Members commute. Casuals cruise.",
-    subtitle = "Members peak at 8 AM and 5 PM. Casuals build steadily into the afternoon.",
+    subtitle = "Members peak at 8 AM and 5 PM. Casuals build to a single 5 PM peak.",
     x = "Hour of day", y = "Rides",
     caption  = caption_txt
   ) +
@@ -97,8 +97,10 @@ save_fig(p3, "03_rides_by_hour.png")
 # -----------------------------------------------------------------------------
 # Chart 4 — Monthly trend
 # -----------------------------------------------------------------------------
+# month is stored as a date-time. ggplot2 before 4.0 needs a plain Date here.
 by_month <- read_csv(here("data", "processed", "summary_by_month.csv"),
-                     show_col_types = FALSE)
+                     show_col_types = FALSE) |>
+  mutate(month = as.Date(month))
 
 p4 <- ggplot(by_month, aes(month, rides, color = member_casual)) +
   geom_line(linewidth = 1.2) +
@@ -148,10 +150,11 @@ p6 <- ggplot(top_stations,
   geom_col(fill = pal["casual"]) +
   scale_x_continuous(labels = comma) +
   labs(
-    title    = "Casual riders concentrate at lakefront and tourist stations.",
+    title    = "The busiest casual stations are on or near the lakefront.",
     subtitle = "Top 15 start stations for casual riders",
     x = "Casual rides", y = NULL,
-    caption  = caption_txt
+    caption  = paste0(caption_txt, ". Navy Pier includes rides logged under\n",
+                      "its former name, Streeter Dr & Grand Ave.")
   ) +
   theme_cyclistic()
 
